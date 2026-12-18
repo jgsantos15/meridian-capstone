@@ -4,9 +4,8 @@ California from the most recent ACS 5-year dataset (Census Data API).
 Source: U.S. Census Bureau, Census Data API
 Dataset: American Community Survey 5-Year Estimates, Detailed Tables
 Docs:    https://www.census.gov/data/developers/guidance/api-user-guide.html
-Vintage: 2023 (covers the 2019-2023 5-year period). The 2024 vintage
-         (2020-2024) returned "Invalid Key" for this key even though the
-         key works in the browser, so this pull uses 2023 instead.
+Vintage: 2024 (covers the 2020-2024 5-year period), the most recent
+         ACS 5-year dataset available.
 
 Variables:
     NAME         - geography name
@@ -28,7 +27,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-YEAR = 2023
+YEAR = 2024
 DATASET = "acs/acs5"
 STATE_FIPS = "06"  # California
 VARIABLES = ["NAME", "B01003_001E", "B19013_001E"]

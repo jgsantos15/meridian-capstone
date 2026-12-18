@@ -42,11 +42,11 @@ under "Source notes".
 2. What is the source, its URL, the date, and the exact request that
    would repeat the pull?
    Source: U.S. Census Bureau, American Community Survey 5-Year
-   Estimates (2019-2023), via the Census Data API.
+   Estimates (2020-2024, the most recent release), via the Census Data API.
    URL: https://www.census.gov/data/developers/guidance/api-user-guide.html
    Date: 2026-12-18
    Exact request (key redacted):
-   `https://api.census.gov/data/2023/acs/acs5?get=NAME,B01003_001E,B19013_001E&for=county:*&in=state:06&key=KEY`
+   `https://api.census.gov/data/2024/acs/acs5?get=NAME,B01003_001E,B19013_001E&for=county:*&in=state:06&key=KEY`
 
 3. Why did this method fit this data?
    The Census has an official API, so one Python script could pull all
@@ -60,7 +60,8 @@ under "Source notes".
 5. What did you compare to check the data, and what were the two
    values?
    I compared Los Angeles County's median household income in the CSV
-   ($87,760) with table B19013 on data.census.gov ($87,760). They match.
+   ($90,112) with table B19013, ACS 5-year 2024, on data.census.gov
+   ($90,112). They match.
 
 ### USAFacts MCP connector pull — CA & US monthly unemployment rate
 
@@ -91,10 +92,14 @@ under "Source notes".
 
 5. What did you compare to check the data, and what were the two
    values?
-   I compared California's September 2026 unemployment rate in the CSV
-   (5.1%) with the same BLS series on data.bls.gov (5.1%). They match.
-   October 2025 is missing for both places because of the 2025
-   government shutdown.
+   I checked the whole California column (Dec 2024 to Nov 2026) against
+   the same BLS series on data.bls.gov
+   (https://data.bls.gov/timeseries/LASST060000000000003). All 23 months
+   with values match. For example, September 2026 is 5.1% in the CSV and
+   5.1% on BLS. October 2025 has no value in either place because BLS
+   didn't publish it during the 2025 lapse in appropriations (the
+   government shutdown), which the BLS page footnotes with an X.
+   November 2026 is marked preliminary.
 
 ### Firecrawl MCP connector pull — largest US companies by revenue
 
@@ -110,6 +115,8 @@ under "Source notes".
    Date: 2026-12-18
    Exact tool arguments used:
    `firecrawl_scrape({"url": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_the_United_States_by_revenue", "formats": ["markdown"], "onlyMainContent": true})`
+   Tool called: `firecrawl_scrape` (one call, one page).
+   Credits used: 1 (a basic markdown scrape costs 1 credit per page).
 
 3. Why did this method fit this data?
    The data is only published as a table on a web page, with no API, so
@@ -122,38 +129,63 @@ under "Source notes".
 
 5. What did you compare to check the data, and what were the two
    values?
-   I compared Apple's revenue in the CSV ($391,035 million) with "Total
-   net sales" in Apple's 10-K for fiscal 2024 on SEC EDGAR ($391,035
-   million). They match.
+   First I scanned the whole revenue column: all 100 rows have a number,
+   ranks run 1 to 100, and revenue goes down in order from Walmart
+   ($680,985 million) to rank 100 ($45,043 million). Then I checked one
+   value against the original filing, picking a company that isn't a
+   bank or insurer: Apple's revenue in the CSV ($391,035 million) vs.
+   "Total net sales" in Apple's 10-K for fiscal 2024 on SEC EDGAR
+   ($391,035 million). They match.
 
-   ## A source I checked
+## A source I checked
 
 Company: Apple, a company I would apply to.
 
-Source: Apple's annual report (Form 10-K) on SEC EDGAR,
-https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AAPL&type=10-K
+Data I need: what Apple pays data analysts (job title, location, and
+yearly wage).
 
-Decision: I would use this source. It comes from Apple itself, the
-numbers are audited, and companies are legally required to file it
-with the SEC, so it is the original source for Apple's financials.
-Sites like Wikipedia or Statista copy their numbers from filings like
-this one, so I would only use them to find a figure, then check it
-against the 10-K.
+Question it answers: what salary should I expect, and ask for, if I
+apply for a data analyst job at Apple?
+
+Place 1 (found on catalog.data.gov): the Department of Labor's Office
+of Foreign Labor Certification (OFLC) LCA disclosure data.
+- URL: https://catalog.data.gov/dataset/office-of-foreign-labor-certification-oflc-case-disclosure-data
+  (files at https://www.dol.gov/agencies/eta/foreign-labor/performance)
+- Form: one big Excel (.xlsx) file per fiscal year, one row per
+  application, with employer, job title, worksite and offered wage.
+- Origin: employers file these Labor Condition Applications with the
+  Department of Labor for H-1B workers, so Apple itself reports the
+  wage.
+
+Place 2 (agent web search): Levels.fyi, Apple data analyst salaries.
+- URL: https://www.levels.fyi/companies/apple/salaries/data-analyst
+- Form: a web page with summary pay by level (base, stock, bonus).
+- Origin: salaries that employees submit themselves, about 31 for
+  this role in the US.
+
+Decision: I would use the DOL LCA data. It is the original source,
+it comes from Apple's own filings, and it covers thousands of jobs.
+What it misses: it only covers H-1B jobs, and it shows the offered
+base wage, not stock or bonus. I would use Levels.fyi only as a
+cross-check for total pay, since it is self-reported and a small
+sample. No data was pulled in this step.
 
 ## Which method first
 
-If I had a new data question, I'd go with the API first. It pulls
-straight from the source, and I can just re-run the script and get the
-same data again. If I only needed a couple of numbers fast, I'd use a
-connector like USAFacts instead. One call got me 24 months for two
-places, no code, no key. I'd only scrape a website if there was no
-other option, because a web page is usually copying its numbers from
-somewhere else and could be wrong or change at any time. The biggest
-thing I learned was that my Census key got rejected even though it
-looked totally fine, so setup can break for reasons you can't see and
-it's worth testing early. Before I trust any pull, I'd check at least
-one number against the original source, like I did with LA County's
-income on data.census.gov.
+The data I want is what Apple pays data analysts, and the best source
+is the Department of Labor's LCA disclosure data, since Apple files
+those wages itself. It comes as one huge Excel file per year, so I'd
+go with the same method as the Census pull first: a Python script
+that downloads the file, keeps only Apple's data analyst rows, and
+saves a CSV. There's no connector for it, and scraping makes no
+sense when the agency already gives you the file. To check it, I'd
+pick one row and look it up on DOL's own files, then see if the range
+lines up with Levels.fyi. What can't go through my agent is the full
+file. It's hundreds of thousands of rows, way too big to pass through
+the agent without mistakes, so the script should read it directly and
+the agent should only see the counts and a few sample rows. The data
+is public and DOL already strips out personal info, so privacy isn't
+the issue here, size is.
 
 ## Key check
 
