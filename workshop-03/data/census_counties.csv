@@ -1,0 +1,59 @@
+state,county,name,total_population,median_household_income,year
+06,001,"Alameda County, California",1651949,126240,2023
+06,003,"Alpine County, California",1695,110781,2023
+06,005,"Amador County, California",41029,81526,2023
+06,007,"Butte County, California",209470,68574,2023
+06,009,"Calaveras County, California",45995,79877,2023
+06,011,"Colusa County, California",21895,75149,2023
+06,013,"Contra Costa County, California",1161458,125727,2023
+06,015,"Del Norte County, California",27293,66780,2023
+06,017,"El Dorado County, California",192299,106190,2023
+06,019,"Fresno County, California",1012152,71434,2023
+06,021,"Glenn County, California",28623,70487,2023
+06,023,"Humboldt County, California",135418,61135,2023
+06,025,"Imperial County, California",179319,56393,2023
+06,027,"Inyo County, California",18803,72432,2023
+06,029,"Kern County, California",910433,67660,2023
+06,031,"Kings County, California",152830,68750,2023
+06,033,"Lake County, California",68139,58738,2023
+06,035,"Lassen County, California",31177,64395,2023
+06,037,"Los Angeles County, California",9848406,87760,2023
+06,039,"Madera County, California",158790,75496,2023
+06,041,"Marin County, California",258765,142785,2023
+06,043,"Mariposa County, California",17060,65378,2023
+06,045,"Mendocino County, California",90709,64688,2023
+06,047,"Merced County, California",285597,65044,2023
+06,049,"Modoc County, California",8646,56648,2023
+06,051,"Mono County, California",13169,86953,2023
+06,053,"Monterey County, California",435834,94486,2023
+06,055,"Napa County, California",136070,108970,2023
+06,057,"Nevada County, California",102452,84905,2023
+06,059,"Orange County, California",3164063,113702,2023
+06,061,"Placer County, California",412435,114678,2023
+06,063,"Plumas County, California",19607,64946,2023
+06,065,"Riverside County, California",2449909,89672,2023
+06,067,"Sacramento County, California",1584047,88724,2023
+06,069,"San Benito County, California",66056,108289,2023
+06,071,"San Bernardino County, California",2187816,82184,2023
+06,073,"San Diego County, California",3282782,102285,2023
+06,075,"San Francisco County, California",836321,141446,2023
+06,077,"San Joaquin County, California",787416,88531,2023
+06,079,"San Luis Obispo County, California",281486,93398,2023
+06,081,"San Mateo County, California",745100,156000,2023
+06,083,"Santa Barbara County, California",443975,95977,2023
+06,085,"Santa Clara County, California",1903297,159674,2023
+06,087,"Santa Cruz County, California",266021,109266,2023
+06,089,"Shasta County, California",181554,71931,2023
+06,091,"Sierra County, California",2731,60000,2023
+06,093,"Siskiyou County, California",43834,55499,2023
+06,095,"Solano County, California",450824,99994,2023
+06,097,"Sonoma County, California",485642,102840,2023
+06,099,"Stanislaus County, California",552250,79661,2023
+06,101,"Sutter County, California",98971,75450,2023
+06,103,"Tehama County, California",65520,61834,2023
+06,105,"Trinity County, California",15886,53498,2023
+06,107,"Tulare County, California",475774,69489,2023
+06,109,"Tuolumne County, California",54873,72259,2023
+06,111,"Ventura County, California",838259,107327,2023
+06,113,"Yolo County, California",217782,88818,2023
+06,115,"Yuba County, California",83079,73313,2023
